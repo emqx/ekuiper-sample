@@ -2,6 +2,11 @@
 #
 # This demo demonstrates how to manipulate array data and how to convert it into multiple rows.
 #
+# The rules send their results to broker.emqx.io, which gives each username its own topic space.
+# Replace <your-username> with a unique, hard-to-guess username, for example a long random string,
+# and use the same username in all clients that need to exchange messages, for example in MQTTX
+# when you subscribe to device/gr/results.
+#
 #######
 
 ######## DEMO 1:  array data ########
@@ -27,6 +32,7 @@ Content-Type: application/json
   "actions": [{
     "mqtt":  {
       "server": "tcp://broker.emqx.io:1883",
+      "username": "<your-username>",
       "topic": "device/gr/results"
     }
   }]
@@ -43,6 +49,7 @@ Content-Type: application/json
   "actions": [{
     "mqtt":  {
       "server": "tcp://broker.emqx.io:1883",
+      "username": "<your-username>",
       "topic": "device/gr/results"
     }
   }]
@@ -59,6 +66,7 @@ Content-Type: application/json
   "actions": [{
     "mqtt":  {
       "server": "tcp://broker.emqx.io:1883",
+      "username": "<your-username>",
       "topic": "device/gr/results"
     }
   }]
@@ -126,6 +134,7 @@ Content-Type: application/json
   "actions": [{
     "mqtt":  {
       "server": "tcp://broker.emqx.io:1883",
+      "username": "<your-username>",
       "topic": "device/gr/results"
     }
   }]
@@ -142,6 +151,7 @@ Content-Type: application/json
   "actions": [{
     "mqtt":  {
       "server": "tcp://broker.emqx.io:1883",
+      "username": "<your-username>",
       "topic": "device/gr/results",
       "format": "json",
       "dataTemplate": "{{toJson .device}}",
