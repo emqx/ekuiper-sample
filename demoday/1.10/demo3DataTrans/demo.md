@@ -1,3 +1,5 @@
+规则把结果发送到 broker.emqx.io，broker.emqx.io 为每个用户名提供独立的主题空间。请把 `<your-username>` 替换为一个唯一且难以猜测的用户名，例如一个较长的随机字符串，并在所有需要互相收发消息的客户端中使用同一个用户名，例如用 MQTTX 订阅 `device/gr/results` 时。
+
 # 场景1: 数组数据接收与转换
 * stream：
 ```bash
@@ -12,6 +14,7 @@
   "actions": [{
     "mqtt":  {
       "server": "tcp://broker.emqx.io:1883",
+      "username": "<your-username>",
       "topic": "device/gr/results"
     }
   }]
@@ -24,6 +27,7 @@
   "actions": [{
     "mqtt":  {
       "server": "tcp://broker.emqx.io:1883",
+      "username": "<your-username>",
       "topic": "device/gr/results"
     }
   }]
@@ -36,6 +40,7 @@
   "actions": [{
     "mqtt":  {
       "server": "tcp://broker.emqx.io:1883",
+      "username": "<your-username>",
       "topic": "device/gr/results"
     }
   }]
@@ -110,6 +115,7 @@
   "actions": [{
     "mqtt":  {
       "server": "tcp://broker.emqx.io:1883",
+      "username": "<your-username>",
       "topic": "device/gr/results"
     }
   }]
@@ -123,6 +129,7 @@
   "actions": [{
     "mqtt":  {
       "server": "tcp://broker.emqx.io:1883",
+      "username": "<your-username>",
       "topic": "device/gr/results",
       "format": "json",
       "dataTemplate": "{{toJson .device}}",
